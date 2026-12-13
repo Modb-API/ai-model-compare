@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI 模型能力对照表 · AI model comparison | ModbAPI</title>
+    <meta
+      name="description"
+      content="按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。"
+    />
+    <link rel="canonical" href="https://modb-api.github.io/ai-model-compare/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AI 模型能力对照表" />
+    <meta
+      property="og:description"
+      content="按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。"
+    />
+    <meta
+      property="og:url"
+      content="https://modb-api.github.io/ai-model-compare/"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="AI model comparison" />
+    <meta
+      name="twitter:description"
+      content="按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI 模型能力对照表",
+        "alternateName": "AI model comparison",
+        "description": "按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。",
+        "url": "https://modb-api.github.io/ai-model-compare/",
+        "inLanguage": "zh-CN",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="https://modb-api.github.io/ai-model-guide/"
+          ><b>M</b> ModbAPI　/　工具 19</a
+        ><a href="https://github.com/Modb-API/ai-model-compare">GitHub ↗</a>
+      </nav>
+      <header>
+        <small>AI MODEL COMPARISON</small>
+        <h1>AI 模型能力对照表</h1>
+        <p>
+          按模型 ID
+          对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+        </p>
+      </header>
+      <section>
+        <form>
+          <label
+            >模型 A<select>
+              <option>gpt-6.3-astra</option>
+              <option>claude-fable-5</option>
+              <option>claude-fable-5-1</option>
+              <option>claude-haiku-4-5</option>
+              <option>claude-haiku-4-5-20251001</option>
+              <option>claude-haiku-4.5</option>
+              <option>claude-haiku-5-5</option>
+              <option>claude-opus-4-5-20251101</option>
+              <option>claude-opus-4-6</option>
+              <option>claude-opus-4-7</option>
+              <option>claude-opus-4-8</option>
+              <option>claude-opus-5</option>
+              <option>claude-opus-5-5</option>
+              <option>claude-sonnet-4-5-20250929</option>
+              <option>claude-sonnet-4-6</option>
+              <option>claude-sonnet-5</option>
+              <option>codex-auto-review</option>
+              <option>deepseek-asr</option>
+              <option>deepseek-fetch</option>
+              <option>deepseek-flash</option>
+              <option>deepseek-ocr</option>
+              <option>deepseek-search</option>
+              <option>deepseek-tts</option>
+              <option>deepseek-v3.2</option>
+              <option>deepseek-v4-flash</option>
+              <option>deepseek-v4-flash-0731</option>
+              <option>deepseek-v4-pro</option>
+              <option>deepseek-v4-pro-0813</option>
+              <option>deepseek-v4.1-flash</option>
+              <option>deepseek-v4.1-flash-1017</option>
+              <option>doubao-seed-2-1-pro-260628</option>
+              <option>doubao-seed-2.0-code</option>
+              <option>Doubao-Seed-2.0-lite</option>
+              <option>doubao-seed-2.0-mini</option>
+              <option>Doubao-Seed-2.0-pro</option>
+              <option>doubao_seed_2_1_pro_260628</option>
+              <option>gemini-2.5-flash</option>
+              <option>gemini-2.5-flash-image</option>
+              <option>gemini-2.5-flash-image-preview</option>
+              <option>gemini-2.5-pro</option>
+              <option>gemini-3-flash</option>
+              <option>gemini-3-flash-preview</option>
+              <option>gemini-3-pro-image</option>
+              <option>gemini-3-pro-image-preview</option>
+              <option>gemini-3-pro-preview</option>
+              <option>gemini-3.1-flash-image</option>
+              <option>gemini-3.1-flash-image-preview</option>
+              <option>gemini-3.1-flash-lite</option>
+              <option>gemini-3.1-flash-tts-preview</option>
+              <option>gemini-3.1-pro-preview</option>
+              <option>gemini-3.5-flash</option>
+              <option>gemini-3.5-flash-lite</option>
+              <option>gemini-3.6-flash</option>
+              <option>gemini-3.7-flash</option>
+              <option>gemini-3.8-flash</option>
+              <option>gemini-3.8-flash-high</option>
+              <option>gemini-3.8-flash-low</option>
+              <option>gemini-3.8-flash-medium</option>
+              <option>gemini-3.8-flash-tiered</option>
+              <option>gemini-4-argon</option>
+              <option>gemini-4-carbon</option>
+              <option>gemini-4-hydrogen</option>
+              <option>gemini-4-hydrogen-high</option>
+              <option>gemini-4-hydrogen-low</option>
+              <option>gemini-4-hydrogen-medium</option>
+              <option>gemini-4-hydrogen-sonar</option>
+              <option>gemini-4-hydrogen-tiered-high</option>
+              <option>gemini-4-hydrogen-tiered-xhigh</option>
+              <option>gemini-4-hydrogen-xhigh</option>
+              <option>gemini-4-neon</option>
+              <option>gemini-4-neon-high</option>
+              <option>gemini-4-neon-low</option>
+              <option>gemini-4-neon-medium</option>
+              <option>gemini-4-neon-xhigh</option>
+              <option>gemini-flash-lite-latest</option>
+              <option>gemini-nano-banana-2.1</option>
+              <option>GLM-5.0</option>
+              <option>glm-5.2</option>
+              <option>glm-5.3</option>
+              <option>glm-5.3-flash</option>
+              <option>glm-5v-turbo</option>
+              <option>GLM4.6V</option>
+              <option>gpt-5.3-codex-spark</option>
+              <option>gpt-5.4</option>
+              <option>gpt-5.4-mini</option>
+              <option>gpt-5.4-openai-compact</option>
+              <option>gpt-5.5</option>
+              <option>gpt-5.5-openai-compact</option>
+              <option>gpt-5.6-sol</option>
+              <option>gpt-6-astra</option>
+              <option>gpt-6-sol</option>
+              <option>gpt-6.1-sol</option>
+              <option>gpt-6.2-astra</option>
+              <option>gpt-6.2-sol</option>
+              <option>gpt-image-2</option>
+              <option>gpt-image-2.5</option>
+              <option>gpt-image-2.5-flare</option>
+              <option>gpt-image-2.5-sunburst</option>
+              <option>gpt-image-2.6</option>
+              <option>grok-4.3</option>
+              <option>grok-4.5</option>
+              <option>grok-4.6</option>
+              <option>grok-4.7</option>
+              <option>grok-build</option>
+              <option>grok-build-0.1</option>
+              <option>grok-imagine-image</option>
+              <option>grok-imagine-image-2.0</option>
+              <option>grok-imagine-image-quality</option>
+              <option>grok-imagine-video</option>
+              <option>grok-imagine-video-1.5</option>
+              <option>grok-imagine-video-1.5-lite</option>
+              <option>Kimi-K2-Thinking</option>
+              <option>kimi-k2.6</option>
+              <option>kimi-k2.7-code</option>
+              <option>kimi-k2.7-code-highspeed</option>
+              <option>kimi-k3</option>
+              <option>kimi-k3.1-pro</option>
+              <option>kimi-k3.1-pro-highspeed</option>
+              <option>mimo-v2.6-pro</option>
+              <option>minimax-m3</option>
+              <option>minimax-m4</option>
+              <option>nano-banana-2</option>
+              <option>nano-banana-2.1</option>
+              <option>nano-banana-pro</option>
+              <option>qwen3-tts-flash</option>
+              <option>Qwen3.5</option>
+              <option>qwen3.5-plus</option>
+              <option>qwen3.7-max</option>
+              <option>qwen3.8-flash</option>
+              <option>qwen3.8-max</option>
+              <option>qwen3.8_flash</option>
+              <option>qwen3.8_max</option>
+              <option>doubao-seedance-2-5-260628</option>
+              <option>seedance2.0</option>
+              <option>seedance2.0fast</option>
+              <option>seedance2.0mini</option>
+              <option>seedance2.5</option>
+              <option>doubao-seedream-4.0</option>
+              <option>doubao-seedream-4.5</option>
+              <option>doubao-seedream-5-0-pro</option>
+              <option>doubao-seedream-5.0-lite</option>
+              <option>claude-fable-5-2</option>
+              <option>claude-opus-4-5</option>
+              <option>claude-sonnet-5-5</option>
+              <option>gemini-4-carbon-high</option>
+              <option>gemini-4-carbon-low</option>
+              <option>gemini-4-carbon-medium</option>
+              <option>glm-5.4</option>
+              <option>gpt-5.6-terra</option>
+              <option>gpt-6.1-terra</option>
+              <option>gpt-image-2.6-flare</option>
+              <option>gpt-image-2.6-sunburst</option>
+              <option>grok-4.7-build-fast</option>
+            </select></label
+          ><label
+            >模型 B<select>
+              <option>claude-sonnet-4-6</option>
+              <option>claude-fable-5</option>
+              <option>claude-fable-5-1</option>
+              <option>claude-haiku-4-5</option>
+              <option>claude-haiku-4-5-20251001</option>
+              <option>claude-haiku-4.5</option>
+              <option>claude-haiku-5-5</option>
+              <option>claude-opus-4-5-20251101</option>
+              <option>claude-opus-4-6</option>
+              <option>claude-opus-4-7</option>
+              <option>claude-opus-4-8</option>
+              <option>claude-opus-5</option>
+              <option>claude-opus-5-5</option>
+              <option>claude-sonnet-4-5-20250929</option>
+              <option>claude-sonnet-5</option>
+              <option>codex-auto-review</option>
+              <option>deepseek-asr</option>
+              <option>deepseek-fetch</option>
+              <option>deepseek-flash</option>
+              <option>deepseek-ocr</option>
+              <option>deepseek-search</option>
+              <option>deepseek-tts</option>
+              <option>deepseek-v3.2</option>
+              <option>deepseek-v4-flash</option>
+              <option>deepseek-v4-flash-0731</option>
+              <option>deepseek-v4-pro</option>
+              <option>deepseek-v4-pro-0813</option>
+              <option>deepseek-v4.1-flash</option>
+              <option>deepseek-v4.1-flash-1017</option>
+              <option>doubao-seed-2-1-pro-260628</option>
+              <option>doubao-seed-2.0-code</option>
+              <option>Doubao-Seed-2.0-lite</option>
+              <option>doubao-seed-2.0-mini</option>
+              <option>Doubao-Seed-2.0-pro</option>
+              <option>doubao_seed_2_1_pro_260628</option>
+              <option>gemini-2.5-flash</option>
+              <option>gemini-2.5-flash-image</option>
+              <option>gemini-2.5-flash-image-preview</option>
+              <option>gemini-2.5-pro</option>
+              <option>gemini-3-flash</option>
+              <option>gemini-3-flash-preview</option>
+              <option>gemini-3-pro-image</option>
+              <option>gemini-3-pro-image-preview</option>
+              <option>gemini-3-pro-preview</option>
+              <option>gemini-3.1-flash-image</option>
+              <option>gemini-3.1-flash-image-preview</option>
+              <option>gemini-3.1-flash-lite</option>
+              <option>gemini-3.1-flash-tts-preview</option>
+              <option>gemini-3.1-pro-preview</option>
+              <option>gemini-3.5-flash</option>
+              <option>gemini-3.5-flash-lite</option>
+              <option>gemini-3.6-flash</option>
+              <option>gemini-3.7-flash</option>
+              <option>gemini-3.8-flash</option>
+              <option>gemini-3.8-flash-high</option>
+              <option>gemini-3.8-flash-low</option>
+              <option>gemini-3.8-flash-medium</option>
+              <option>gemini-3.8-flash-tiered</option>
+              <option>gemini-4-argon</option>
+              <option>gemini-4-carbon</option>
+              <option>gemini-4-hydrogen</option>
+              <option>gemini-4-hydrogen-high</option>
+              <option>gemini-4-hydrogen-low</option>
+              <option>gemini-4-hydrogen-medium</option>
+              <option>gemini-4-hydrogen-sonar</option>
+              <option>gemini-4-hydrogen-tiered-high</option>
+              <option>gemini-4-hydrogen-tiered-xhigh</option>
+              <option>gemini-4-hydrogen-xhigh</option>
+              <option>gemini-4-neon</option>
+              <option>gemini-4-neon-high</option>
+              <option>gemini-4-neon-low</option>
+              <option>gemini-4-neon-medium</option>
+              <option>gemini-4-neon-xhigh</option>
+              <option>gemini-flash-lite-latest</option>
+              <option>gemini-nano-banana-2.1</option>
+              <option>GLM-5.0</option>
+              <option>glm-5.2</option>
+              <option>glm-5.3</option>
+              <option>glm-5.3-flash</option>
+              <option>glm-5v-turbo</option>
+              <option>GLM4.6V</option>
+              <option>gpt-5.3-codex-spark</option>
+              <option>gpt-5.4</option>
+              <option>gpt-5.4-mini</option>
+              <option>gpt-5.4-openai-compact</option>
+              <option>gpt-5.5</option>
+              <option>gpt-5.5-openai-compact</option>
+              <option>gpt-5.6-sol</option>
+              <option>gpt-6-astra</option>
+              <option>gpt-6-sol</option>
+              <option>gpt-6.1-sol</option>
+              <option>gpt-6.2-astra</option>
+              <option>gpt-6.2-sol</option>
+              <option>gpt-6.3-astra</option>
+              <option>gpt-image-2</option>
+              <option>gpt-image-2.5</option>
+              <option>gpt-image-2.5-flare</option>
+              <option>gpt-image-2.5-sunburst</option>
+              <option>gpt-image-2.6</option>
+              <option>grok-4.3</option>
+              <option>grok-4.5</option>
+              <option>grok-4.6</option>
+              <option>grok-4.7</option>
+              <option>grok-build</option>
+              <option>grok-build-0.1</option>
+              <option>grok-imagine-image</option>
+              <option>grok-imagine-image-2.0</option>
+              <option>grok-imagine-image-quality</option>
+              <option>grok-imagine-video</option>
+              <option>grok-imagine-video-1.5</option>
+              <option>grok-imagine-video-1.5-lite</option>
+              <option>Kimi-K2-Thinking</option>
+              <option>kimi-k2.6</option>
+              <option>kimi-k2.7-code</option>
+              <option>kimi-k2.7-code-highspeed</option>
+              <option>kimi-k3</option>
+              <option>kimi-k3.1-pro</option>
+              <option>kimi-k3.1-pro-highspeed</option>
+              <option>mimo-v2.6-pro</option>
+              <option>minimax-m3</option>
+              <option>minimax-m4</option>
+              <option>nano-banana-2</option>
+              <option>nano-banana-2.1</option>
+              <option>nano-banana-pro</option>
+              <option>qwen3-tts-flash</option>
+              <option>Qwen3.5</option>
+              <option>qwen3.5-plus</option>
+              <option>qwen3.7-max</option>
+              <option>qwen3.8-flash</option>
+              <option>qwen3.8-max</option>
+              <option>qwen3.8_flash</option>
+              <option>qwen3.8_max</option>
+              <option>doubao-seedance-2-5-260628</option>
+              <option>seedance2.0</option>
+              <option>seedance2.0fast</option>
+              <option>seedance2.0mini</option>
+              <option>seedance2.5</option>
+              <option>doubao-seedream-4.0</option>
+              <option>doubao-seedream-4.5</option>
+              <option>doubao-seedream-5-0-pro</option>
+              <option>doubao-seedream-5.0-lite</option>
+              <option>claude-fable-5-2</option>
+              <option>claude-opus-4-5</option>
+              <option>claude-sonnet-5-5</option>
+              <option>gemini-4-carbon-high</option>
+              <option>gemini-4-carbon-low</option>
+              <option>gemini-4-carbon-medium</option>
+              <option>glm-5.4</option>
+              <option>gpt-5.6-terra</option>
+              <option>gpt-6.1-terra</option>
+              <option>gpt-image-2.6-flare</option>
+              <option>gpt-image-2.6-sunburst</option>
+              <option>grok-4.7-build-fast</option>
+            </select></label
+          >
+          <div class="actions">
+            <button type="reset">恢复示例</button
+            ><button id="refresh" type="button">更新公开数据</button>
+          </div>
+        </form>
+        <aside>
+          <div class="actions">
+            <small>结果预览</small><button id="copy">复制结果</button>
+          </div>
+          <h2 id="headline" aria-live="polite"></h2>
+          <pre id="output"></pre>
+          <p id="tip"></p>
+          <span id="status" role="status"></span>
+        </aside>
+      </section>
+      <article>
+        <div>
+          <h2>用示例核对结果</h2>
+          <p>
+            默认的两个模型在快照中都列有 openai
+            协议。切换到视频模型可以对照时长与分辨率，空值表示未提供。
+          </p>
+        </div>
+        <div>
+          <h2>使用要点</h2>
+          <p>
+            目录列出仅表示快照中可见；实际权限、参数与分组有关。任务分类来自指南编辑。点击更新可按需获取指南的公开数据。
+          </p>
+        </div>
+      </article>
+      <h2>配套工具与教程</h2>
+      <div class="links">
+        <a href="https://modb-api.github.io/ai-model-guide/">模型指南 ↗</a
+        ><a
+          href="https://modb-api.github.io/ai-model-guide/guide-vision-chart.html"
+          >Gemini Flash 与 Kimi：图表问答如何识别误读？ ↗</a
+        ><a
+          href="https://modb-api.github.io/ai-model-guide/gemini-3.7-flash.html"
+          >gemini-3.7-flash ↗</a
+        ><a href="https://modb-api.github.io/ai-model-guide/kimi-k3.1-pro.html"
+          >kimi-k3.1-pro ↗</a
+        ><a href="https://modb-api.github.io/llm-blind-test/"
+          >AI 模型回答盲测台 · Blind Pair Review ↗</a
+        ><a href="https://modb-api.github.io/ai-model-price-tracker/"
+          >模型参考价历史 ↗</a
+        ><a href="https://modb-api.github.io/ai-model-guide/data-dictionary.txt"
+          >公开数据说明 ↗</a
+        >
+      </div>
+      <footer>
+        <span>本地计算，输入内容不会上传。</span
+        ><a
+          href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-compare&amp;utm_content=tool"
+          >在 ModbAPI 核对模型和定价 ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
