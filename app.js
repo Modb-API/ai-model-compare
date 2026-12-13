@@ -1409,7 +1409,7 @@ let dataset = {
   ],
 };
 const priceView = false;
-const guide = "https://modb-api.github.io/ai-model-guide/";
+const guide = "https://guide.modbapi.com/";
 async function getFile(file) {
   const res = await fetch(guide + file, {
     credentials: "omit",
