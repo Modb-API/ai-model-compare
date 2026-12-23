@@ -27,63 +27,86 @@ function number(id) {
     throw Error("请补齐两侧报价并检查数值范围；缺价不作比较。");
   return input.valueAsNumber;
 }
-const money = (value) =>
-  value.toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 10,
-  });
+// Keep the eight decimal places of each quoted price and the per-million divisor.
+// Budget comparisons, savings and whole-request limits must not depend on rounding.
+const perMillion = 1_000_000n;
+const priceScale = 100_000_000n;
+const dollar = priceScale * perMillion;
+function price(id) {
+  number(id);
+  const [whole, fraction = ""] = $(id).value.split(".");
+  return BigInt(whole) * priceScale + BigInt(fraction.padEnd(8, "0"));
+}
+function money(amount, scale = dollar) {
+  const whole = (amount / scale).toLocaleString("en-US");
+  const fraction = (amount % scale)
+    .toString()
+    .padStart(scale.toString().length - 1, "0");
+  return `${whole}.${fraction.replace(/0+$/, "").padEnd(2, "0")}`;
+}
 function calculate() {
   const token = $("unit").value === "0";
-  const count = number("count"),
-    budget = number("budget");
-  const fx = $("fx").value || $("fx").validity.badInput ? number("fx") : null;
+  const count = BigInt(number("count"));
+  const budget = price("budget") * perMillion;
+  const fx = $("fx").value || $("fx").validity.badInput ? price("fx") : null;
   const costs = plans.map((key) =>
     token
-      ? (number("in") * number(key + "In") +
-          number("out") * number(key + "Out")) /
-        1e6
-      : number("qty") * number(key + "Price"),
+      ? BigInt(number("in")) * price(key + "In") +
+        BigInt(number("out")) * price(key + "Out")
+      : BigInt(number("qty")) * price(key + "Price") * perMillion,
   );
-  const monthly = costs.map((n) => n * count);
-  if (monthly.some((n) => n > 1e12))
+  const monthly = costs.map((cost) => cost * count);
+  if (monthly.some((amount) => amount > 1_000_000_000_000n * dollar))
     throw Error("月费用超过一万亿美元，请缩小用量或单价。");
   const lines = plans.map((key, i) => {
     const id = token && $(key).value;
     const title = id
       ? `${id} · ${dataset.listed.includes(id) ? "目录列出" : "可用性待核对"}`
       : "手填或示例";
-    const capacity = budget / costs[i];
-    const capacityText =
-      costs[i] === 0
-        ? "零成本不反推"
-        : capacity > Number.MAX_SAFE_INTEGER
-          ? "可用次数过大"
-          : `约可用 ${Math.floor(capacity + Number.EPSILON * capacity)} 次`;
-    return `方案 ${key.toUpperCase()}　${title}\n单次 ${Number(costs[i].toPrecision(10))} USD\n每月 $${money(monthly[i])}${fx ? " ≈ " + money(monthly[i] * fx) + " CNY" : ""}\n${monthly[i] > budget ? "超出预算" : "预算内"} · ${capacityText}`;
+    const capacity =
+      costs[i] === 0n ? "零成本不反推" : `约可用 ${budget / costs[i]} 次`;
+    const converted = fx
+      ? ` ≈ ${money(monthly[i] * fx, dollar * priceScale)} CNY`
+      : "";
+    const balance =
+      monthly[i] > budget
+        ? `超出预算 $${money(monthly[i] - budget)}`
+        : `预算内 · 余 $${money(budget - monthly[i])}`;
+    return `方案 ${key.toUpperCase()}　${title}\n单次 ${money(costs[i])} USD\n每月 $${money(monthly[i])}${converted}\n${balance} · ${capacity}`;
   });
   const delta = monthly[1] - monthly[0];
+  const gap = delta < 0n ? -delta : delta;
   const ratio =
-    monthly[1] === 0
+    monthly[1] === 0n
       ? "基准为零，不计算百分比"
-      : Math.abs((delta / monthly[1]) * 100).toLocaleString("zh-CN", {
+      : ((Number(gap) / Number(monthly[1])) * 100).toLocaleString("zh-CN", {
           maximumFractionDigits: 4,
         }) + "%";
   lines.push(
-    `B → A　${delta > 0 ? "每月节省" : delta < 0 ? "每月增加" : "持平"} $${money(Math.abs(delta))} · ${ratio}`,
+    `B → A　${delta > 0n ? "每月节省" : delta < 0n ? "每月增加" : "持平"} $${money(gap)} · ${ratio}`,
   );
   if ($("migration")) {
-    const oneTime = number("migration");
-    lines.push(
-      delta > 0
-        ? `迁移后首月净节省 $${money(delta - oneTime)}\n回本约 ${Number((oneTime / delta).toPrecision(6))} 个月`
-        : "没有正向月节省，无法靠价差收回迁移费。",
-    );
+    const oneTime = price("migration") * perMillion;
+    const net = delta - oneTime;
+    const first =
+      net < 0n ? `首月多支出 $${money(-net)}` : `首月净节省 $${money(net)}`;
+    const payback =
+      delta > 0n
+        ? `回本约 ${Number((Number(oneTime) / Number(delta)).toPrecision(6))} 个月`
+        : "没有正向月节省，无法靠价差收回迁移费。";
+    lines.push(`迁移后${first}\n${payback}`);
   }
   if ($("reserve")) {
-    const reserve = number("reserve");
-    lines.push(
-      `含 ${reserve}% 预留的月资金\nA $${money(monthly[0] * (1 + reserve / 100))} · B $${money(monthly[1] * (1 + reserve / 100))}`,
-    );
+    const scale = 100n * priceScale;
+    const multiplier = scale + price("reserve");
+    const totals = monthly.map((amount, i) => {
+      const total = amount * multiplier;
+      const extra = total - budget * scale;
+      const result =
+        extra > 0n ? `差 $${money(extra, dollar * scale)}` : "预算内";
+      return `${plans[i].toUpperCase()} $${money(total, dollar * scale)} · ${result}`;
+    });
+    lines.push(`含 ${$("reserve").value}% 预留的月资金\n${totals.join("\n")}`);
   }
   return lines.join("\n\n");
 }
@@ -110,7 +133,14 @@ form.oninput = ({ target }) => {
   render();
 };
 form.onsubmit = (e) => e.preventDefault();
-form.onreset = () => setTimeout(render, 0);
+form.onreset = () => {
+  if (location.hash && location.protocol !== "file:")
+    history.replaceState(null, "", location.pathname + location.search);
+  $("update").textContent = "";
+  setTimeout(() => {
+    render();
+  }, 0);
+};
 $("refresh").onclick = async () => {
   $("refresh").disabled = true;
   try {
@@ -167,11 +197,12 @@ $("share").onclick = () => {
   $("link").select();
 };
 populate();
-if (location.hash.length < 1024) {
-  const params = new URLSearchParams(location.hash.slice(1));
+if (location.hash) {
+  const params = new URLSearchParams(location.hash.slice(1, 1024));
   const ids = fields(params.get("unit"));
   if (
-    params.has("unit") &&
+    location.hash.length < 1024 &&
+    ids.every((id) => ["fx", "a", "b"].includes(id) || params.has(id)) &&
     [...params].every(
       ([id, v]) =>
         ids.includes(id) &&
@@ -190,9 +221,14 @@ if (location.hash.length < 1024) {
       if (
         row &&
         (+$(key + "In").value !== row[0] || +$(key + "Out").value !== row[1])
-      )
+      ) {
         $(key).value = "";
+        $("update").textContent =
+          "分享单价与当前快照不同，保留链接中的数值并按手填价计算。";
+      }
     }
+  } else {
+    $("update").textContent = "分享参数不完整或超出范围，已恢复示例。";
   }
 }
 render();
