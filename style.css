@@ -194,3 +194,13 @@ footer {
     border-radius: 16px;
   }
 }
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #dd8637; outline-offset: 4px; }
+main, label, article, aside, pre, a { overflow-wrap: anywhere; min-width: 0; }
+pre { white-space: pre-wrap; }
+nav, footer { flex-wrap: wrap; }
+
+.two {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#link {color:#142e30;background:white} #settings p {font-size:14px} #result {max-height:none;font-variant-numeric:tabular-nums} #settings button {margin:6px 0} #token,#media {display:grid;gap:8px} #settings h2 {margin:0} .bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+@media(min-width:761px){#settings + aside {position:sticky;top:20px}}

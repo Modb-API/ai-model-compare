@@ -2,7 +2,7 @@
 
 按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
 
-[打开工具](https://kit.modbapi.com/ai-model-compare/) · [English](README.en.md) · [ModbAPI 模型和价格](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-compare&utm_content=readme)
+[打开工具](https://kit.modbapi.com/ai-model-compare/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-compare&utm_content=readme&utm_term=markdown) · [English](README.en.md) · [ModbAPI 模型和价格](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-compare&utm_content=readme&utm_term=markdown)
 
 ## 示例
 
@@ -16,4 +16,12 @@
 
 ## 配套资源
 
-[模型指南](https://guide.modbapi.com/) · [Gemini Flash 与 Kimi：图表问答如何识别误读？](https://guide.modbapi.com/guide-vision-chart.html) · [gemini-3.7-flash](https://guide.modbapi.com/gemini-3.7-flash.html) · [kimi-k3.1-pro](https://guide.modbapi.com/kimi-k3.1-pro.html) · [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/) · [模型参考价历史](https://kit.modbapi.com/ai-model-price-tracker/) · [公开数据说明](https://guide.modbapi.com/data-dictionary.txt)
+[模型指南](https://guide.modbapi.com/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-compare&utm_content=readme&utm_term=markdown) · [Gemini Flash 与 Kimi：图表问答如何识别误读？](https://guide.modbapi.com/guide-vision-chart.html?utm_source=github&utm_medium=referral&utm_campaign=ai-model-compare&utm_content=readme&utm_term=markdown) · [gemini-3.7-flash](https://guide.modbapi.com/gemini-3.7-flash.html?utm_source=github&utm_medium=referral&utm_campaign=ai-model-compare&utm_content=readme&utm_term=markdown) · [kimi-k3.1-pro](https://guide.modbapi.com/kimi-k3.1-pro.html?utm_source=github&utm_medium=referral&utm_campaign=ai-model-compare&utm_content=readme&utm_term=markdown) · [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-compare&utm_content=readme&utm_term=markdown) · [模型参考价历史](https://kit.modbapi.com/ai-model-price-tracker/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-compare&utm_content=readme&utm_term=markdown) · [公开数据说明](https://guide.modbapi.com/data-dictionary.txt?utm_source=github&utm_medium=referral&utm_campaign=ai-model-compare&utm_content=readme&utm_term=markdown)
+
+## Kit · 2026-12-23
+
+能力交集不是成功率。另见换模成本；公开流量观察不是同条件评测。
+
+- [换模成本与回本周期](https://kit.modbapi.com/ai-model-compare/switching/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-compare&utm_content=readme&utm_term=markdown)
+
+Guide · 2026-12-23 · [pricing.json](https://guide.modbapi.com/pricing.json) · [capabilities.json](https://guide.modbapi.com/capabilities.json)

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>换模型能省多少钱？迁移回本计算器 | ModbAPI Kit</title>
+    <meta
+      name="description"
+      content="把现有的模型填在 B，候选模型填在 A。比较同一任务的月差额，再扣除迁移成本。"
+    />
+    <link
+      rel="canonical"
+      href="https://kit.modbapi.com/ai-model-compare/switching/"
+    />
+    <meta
+      property="og:url"
+      content="https://kit.modbapi.com/ai-model-compare/switching/"
+    />
+    <meta property="og:title" content="换模型能省多少钱？迁移回本计算器" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "换模型能省多少钱？迁移回本计算器",
+        "url": "https://kit.modbapi.com/ai-model-compare/switching/",
+        "description": "把现有的模型填在 B，候选模型填在 A。比较同一任务的月差额，再扣除迁移成本。",
+        "inLanguage": "zh-CN"
+      }
+    </script>
+    <link rel="stylesheet" href="../style.css" />
+    <script
+      defer
+      src="../links.js"
+      data-visit="ai-model-compare switching compare"
+    ></script>
+    <script defer src="../prices.js"></script>
+    <script defer src="../pricing.js"></script>
+    <script defer src="../budget.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a
+          href="https://kit.modbapi.com/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-model-compare&amp;utm_content=switching&amp;utm_term=compare"
+          >ModbAPI Kit</a
+        >
+        <a
+          href="https://kit.modbapi.com/setup/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-model-compare&amp;utm_content=switching&amp;utm_term=compare"
+          >客户端配置</a
+        >
+        <a
+          href="https://kit.modbapi.com/ai-api-error-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-model-compare&amp;utm_content=switching&amp;utm_term=compare"
+          >排错手册</a
+        >
+      </nav>
+      <header>
+        <small>MODBAPI　 /　 COMPARE</small>
+        <h1>换模型能省多少钱？迁移回本计算器</h1>
+        <p>
+          把现有的模型填在 B，候选模型填在
+          A。比较同一任务的月差额，再扣除迁移成本。
+        </p>
+      </header>
+      <section>
+        <form id="settings">
+          <h2>同一工作量 · B → A</h2>
+          <label
+            >计量方式<select id="unit">
+              <option value="0">文本 Token</option>
+              <option value="1">图片（张）</option>
+              <option value="2">视频（秒）</option>
+              <option value="3">按次调用</option>
+            </select></label
+          >
+          <div class="two">
+            <label
+              >月请求数<input
+                type="number"
+                id="count"
+                step="1"
+                min="1"
+                max="100000000"
+                value="10000"
+                required /></label
+            ><label
+              >月预算 USD<input
+                type="number"
+                id="budget"
+                step="any"
+                min="0"
+                max="100000000"
+                value="100"
+                required
+            /></label>
+          </div>
+          <div id="token">
+            <div class="two">
+              <label
+                >单次输入 Token<input
+                  type="number"
+                  id="in"
+                  step="1"
+                  min="0"
+                  max="100000000"
+                  value="2000"
+                  required /></label
+              ><label
+                >单次输出 Token<input
+                  type="number"
+                  id="out"
+                  step="1"
+                  min="0"
+                  max="100000000"
+                  value="500"
+                  required
+              /></label>
+            </div>
+            <label>候选 A · USD / 百万 Token<select id="a"></select></label>
+            <div class="two">
+              <label
+                >A 输入价<input
+                  type="number"
+                  id="aIn"
+                  step="any"
+                  min="0"
+                  max="1000000"
+                  value="2"
+                  required /></label
+              ><label
+                >A 输出价<input
+                  type="number"
+                  id="aOut"
+                  step="any"
+                  min="0"
+                  max="1000000"
+                  value="10"
+                  required
+              /></label>
+            </div>
+            <label>基准 B · USD / 百万 Token<select id="b"></select></label>
+            <div class="two">
+              <label
+                >B 输入价<input
+                  type="number"
+                  id="bIn"
+                  step="any"
+                  min="0"
+                  max="1000000"
+                  value="8"
+                  required /></label
+              ><label
+                >B 输出价<input
+                  type="number"
+                  id="bOut"
+                  step="any"
+                  min="0"
+                  max="1000000"
+                  value="40"
+                  required
+              /></label>
+            </div>
+          </div>
+          <div id="media" hidden>
+            <label
+              >单次张数、秒数或计费次数<input
+                type="number"
+                id="qty"
+                step="1"
+                min="1"
+                max="1000000"
+                value="1"
+                required
+            /></label>
+            <div class="two">
+              <label
+                >A 单位价 USD<input
+                  type="number"
+                  id="aPrice"
+                  step="any"
+                  min="0"
+                  max="1000000"
+                  value="0.04"
+                  required /></label
+              ><label
+                >B 单位价 USD<input
+                  type="number"
+                  id="bPrice"
+                  step="any"
+                  min="0"
+                  max="1000000"
+                  value="0.06"
+                  required
+              /></label>
+            </div>
+          </div>
+          <label
+            >一次性迁移与测试费（USD）<input
+              type="number"
+              id="migration"
+              step="any"
+              min="0"
+              max="1000000"
+              value="0"
+              required /></label
+          ><label
+            >手填汇率 · 每美元折合人民币（可空）<input
+              type="number"
+              id="fx"
+              step="any"
+              min="0.0001"
+              max="10000"
+              value=""
+          /></label>
+          <p>用量上限一亿，单价至多一百万、8 位小数。初始值仅供演算。</p>
+          <button type="reset">恢复示例</button>
+          <button id="refresh" type="button">更新参考价</button>
+          <p id="update" role="status"></p>
+        </form>
+        <aside>
+          <div class="bar">
+            <h2>月度估算 · USD</h2>
+            <div>
+              <button id="copy">复制结果</button>
+              <button id="save">下载</button>
+            </div>
+          </div>
+          <pre tabindex="0" id="result" aria-live="polite"></pre>
+          <p id="date"></p>
+          <p>
+            目录状态不代表账号权限；未计缓存、重试、阶梯费、分组折扣与税费。缺报价请先手填。
+          </p>
+          <button id="share">生成分享链接</button
+          ><input id="link" readonly hidden aria-label="选中并复制分享链接" />
+          <p>链接仅含模型标识和数值；请确认预算可公开再转发。</p>
+        </aside>
+      </section>
+      <article>
+        <div>
+          <h2>先确认任务可以替换</h2>
+          <p>
+            在相同提示、附件与验收规则下先比较质量、延迟和工具调用。分词、输出长度和失败率变化会改变成本；此处假设用量一致。
+          </p>
+          <p>
+            每月费用（美元）＝（单次输入 Token × 每百万输入价 ＋ 单次输出 Token
+            × 每百万输出价）× 月请求数 ÷ 1,000,000。按次、张或秒则用单价 ×
+            每次计费数量 × 请求数。
+          </p>
+        </div>
+        <div>
+          <h2>何时值得切换？</h2>
+          <p>
+            节省率＝（B − A）÷
+            B，基准为零时不计算。仅当每月节省为正，且预计使用月数 ×
+            月节省超过一次性成本时才有净收益。
+          </p>
+          <p>
+            例如每月省 30 美元、迁移花费 120 美元，第 4
+            个月末才收回投入；若项目只剩 3 个月，不应只看单价。
+          </p>
+        </div>
+      </article>
+      <p>
+        <a
+          href="https://kit.modbapi.com/ai-api-cost-calculator/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-model-compare&amp;utm_content=switching&amp;utm_term=compare"
+          >双方案试算</a
+        >
+        ·
+        <a
+          href="https://kit.modbapi.com/ai-api-cost-calculator/monthly/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-model-compare&amp;utm_content=switching&amp;utm_term=compare"
+          >月预算</a
+        >
+        ·
+        <a
+          href="https://kit.modbapi.com/ai-model-compare/switching/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-model-compare&amp;utm_content=switching&amp;utm_term=compare"
+          >换模回本</a
+        >
+        ·
+        <a
+          href="https://kit.modbapi.com/ai-model-price-tracker/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-model-compare&amp;utm_content=switching&amp;utm_term=compare"
+          >查历史价格</a
+        >
+        ·
+        <a
+          href="https://kit.modbapi.com/ai-model-compare/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-model-compare&amp;utm_content=switching&amp;utm_term=compare"
+          >核对共同协议</a
+        >
+      </p>
+      <footer>
+        <a
+          href="https://kit.modbapi.com/ai-model-compare/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-model-compare&amp;utm_content=switching&amp;utm_term=compare"
+          >返回工具首页</a
+        >
+        <a
+          href="https://modbapi.com/zh/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-model-compare&amp;utm_content=switching&amp;utm_term=compare"
+          >在 ModbAPI 核对模型与定价 ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

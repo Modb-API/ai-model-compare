@@ -2,16 +2,11 @@
 const $ = (id) => document.getElementById(id),
   form = document.querySelector("form"),
   inputs = [...form.querySelectorAll("input,textarea,select")];
-const json = (obj) => JSON.stringify(obj, null, 2);
-function validModel(model) {
-  if (!/^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,149}$/.test(model))
-    throw Error("请核对模型 ID。");
-}
 let sequence = 0;
 let dataset = {
-  snapshot: "2026-12-13",
+  snapshot: "2026-12-23",
   source:
-    "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-13.json",
+    "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-23.json",
   editorial: "https://github.com/Modb-API/ai-model-guide/tree/main/data",
   items: [
     {
@@ -111,6 +106,14 @@ let dataset = {
       durations_sec: [],
     },
     {
+      id: "claude-opus-5-6",
+      category: "code",
+      listed: true,
+      protocols: ["anthropic", "openai"],
+      resolutions: [],
+      durations_sec: [],
+    },
+    {
       id: "claude-sonnet-4-5-20250929",
       category: "code",
       listed: true,
@@ -147,13 +150,13 @@ let dataset = {
       category: "audio",
       listed: true,
       protocols: [
+        "anthropic",
+        "deepseek-asr",
+        "gemini",
         "openai",
+        "openai-alpha-search",
         "openai-response",
         "openai-response-compact",
-        "anthropic",
-        "gemini",
-        "openai-alpha-search",
-        "deepseek-asr",
       ],
       resolutions: [],
       durations_sec: [],
@@ -163,13 +166,13 @@ let dataset = {
       category: "tools",
       listed: true,
       protocols: [
+        "anthropic",
+        "deepseek-fetch",
+        "gemini",
         "openai",
+        "openai-alpha-search",
         "openai-response",
         "openai-response-compact",
-        "anthropic",
-        "gemini",
-        "openai-alpha-search",
-        "deepseek-fetch",
       ],
       resolutions: [],
       durations_sec: [],
@@ -179,12 +182,12 @@ let dataset = {
       category: "vision",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -194,13 +197,13 @@ let dataset = {
       category: "tools",
       listed: true,
       protocols: [
+        "anthropic",
+        "deepseek-ocr",
+        "gemini",
         "openai",
+        "openai-alpha-search",
         "openai-response",
         "openai-response-compact",
-        "anthropic",
-        "gemini",
-        "openai-alpha-search",
-        "deepseek-ocr",
       ],
       resolutions: [],
       durations_sec: [],
@@ -210,13 +213,13 @@ let dataset = {
       category: "tools",
       listed: true,
       protocols: [
+        "anthropic",
+        "deepseek-search",
+        "gemini",
         "openai",
+        "openai-alpha-search",
         "openai-response",
         "openai-response-compact",
-        "anthropic",
-        "gemini",
-        "openai-alpha-search",
-        "deepseek-search",
       ],
       resolutions: [],
       durations_sec: [],
@@ -226,13 +229,13 @@ let dataset = {
       category: "audio",
       listed: true,
       protocols: [
+        "anthropic",
+        "deepseek-tts",
+        "gemini",
         "openai",
+        "openai-alpha-search",
         "openai-response",
         "openai-response-compact",
-        "anthropic",
-        "gemini",
-        "openai-alpha-search",
-        "deepseek-tts",
       ],
       resolutions: [],
       durations_sec: [],
@@ -266,12 +269,12 @@ let dataset = {
       category: "chat",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -289,12 +292,12 @@ let dataset = {
       category: "chat",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -304,12 +307,12 @@ let dataset = {
       category: "vision",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -317,16 +320,8 @@ let dataset = {
     {
       id: "doubao-seed-2-1-pro-260628",
       category: "chat",
-      listed: true,
-      protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
-        "anthropic",
-        "gemini",
-        "openai-alpha-search",
-        "doubao",
-      ],
+      listed: false,
+      protocols: [],
       resolutions: [],
       durations_sec: [],
     },
@@ -413,8 +408,8 @@ let dataset = {
     {
       id: "gemini-3-flash-preview",
       category: "vision",
-      listed: true,
-      protocols: ["gemini", "openai"],
+      listed: false,
+      protocols: [],
       resolutions: [],
       durations_sec: [],
     },
@@ -422,7 +417,7 @@ let dataset = {
       id: "gemini-3-pro-image",
       category: "image",
       listed: true,
-      protocols: ["gemini", "openai", "image-generation"],
+      protocols: ["gemini", "image-generation", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -430,15 +425,15 @@ let dataset = {
       id: "gemini-3-pro-image-preview",
       category: "image",
       listed: true,
-      protocols: ["gemini", "openai", "image-generation"],
+      protocols: ["gemini", "image-generation", "openai"],
       resolutions: [],
       durations_sec: [],
     },
     {
       id: "gemini-3-pro-preview",
       category: "vision",
-      listed: true,
-      protocols: ["gemini", "openai"],
+      listed: false,
+      protocols: [],
       resolutions: [],
       durations_sec: [],
     },
@@ -446,7 +441,7 @@ let dataset = {
       id: "gemini-3.1-flash-image",
       category: "image",
       listed: true,
-      protocols: ["gemini", "openai", "image-generation"],
+      protocols: ["gemini", "image-generation", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -454,7 +449,7 @@ let dataset = {
       id: "gemini-3.1-flash-image-preview",
       category: "image",
       listed: true,
-      protocols: ["gemini", "openai", "image-generation"],
+      protocols: ["gemini", "image-generation", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -477,16 +472,16 @@ let dataset = {
     {
       id: "gemini-3.1-pro-preview",
       category: "vision",
-      listed: true,
-      protocols: ["gemini", "openai"],
+      listed: false,
+      protocols: [],
       resolutions: [],
       durations_sec: [],
     },
     {
       id: "gemini-3.5-flash",
       category: "vision",
-      listed: true,
-      protocols: ["gemini", "openai"],
+      listed: false,
+      protocols: [],
       resolutions: [],
       durations_sec: [],
     },
@@ -501,16 +496,16 @@ let dataset = {
     {
       id: "gemini-3.6-flash",
       category: "chat",
-      listed: true,
-      protocols: ["gemini", "openai"],
+      listed: false,
+      protocols: [],
       resolutions: [],
       durations_sec: [],
     },
     {
       id: "gemini-3.7-flash",
       category: "vision",
-      listed: true,
-      protocols: ["gemini", "openai"],
+      listed: false,
+      protocols: [],
       resolutions: [],
       durations_sec: [],
     },
@@ -550,15 +545,15 @@ let dataset = {
       id: "gemini-3.8-flash-tiered",
       category: "chat",
       listed: true,
-      protocols: ["openai", "gemini"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
     {
       id: "gemini-4-argon",
       category: "chat",
-      listed: true,
-      protocols: ["gemini", "openai"],
+      listed: false,
+      protocols: [],
       resolutions: [],
       durations_sec: [],
     },
@@ -582,7 +577,7 @@ let dataset = {
       id: "gemini-4-hydrogen-high",
       category: "chat",
       listed: true,
-      protocols: ["openai", "gemini"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -590,7 +585,7 @@ let dataset = {
       id: "gemini-4-hydrogen-low",
       category: "chat",
       listed: true,
-      protocols: ["openai", "gemini"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -598,7 +593,7 @@ let dataset = {
       id: "gemini-4-hydrogen-medium",
       category: "chat",
       listed: true,
-      protocols: ["openai", "gemini"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -606,7 +601,7 @@ let dataset = {
       id: "gemini-4-hydrogen-sonar",
       category: "chat",
       listed: true,
-      protocols: ["openai", "gemini"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -614,7 +609,7 @@ let dataset = {
       id: "gemini-4-hydrogen-tiered-high",
       category: "chat",
       listed: true,
-      protocols: ["openai", "gemini"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -622,7 +617,7 @@ let dataset = {
       id: "gemini-4-hydrogen-tiered-xhigh",
       category: "chat",
       listed: true,
-      protocols: ["openai", "gemini"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -630,7 +625,7 @@ let dataset = {
       id: "gemini-4-hydrogen-xhigh",
       category: "chat",
       listed: true,
-      protocols: ["openai", "gemini"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -646,7 +641,7 @@ let dataset = {
       id: "gemini-4-neon-high",
       category: "code",
       listed: true,
-      protocols: ["openai", "gemini"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -654,7 +649,7 @@ let dataset = {
       id: "gemini-4-neon-low",
       category: "chat",
       listed: true,
-      protocols: ["openai", "gemini"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -662,7 +657,7 @@ let dataset = {
       id: "gemini-4-neon-medium",
       category: "chat",
       listed: true,
-      protocols: ["openai", "gemini"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -670,7 +665,7 @@ let dataset = {
       id: "gemini-4-neon-xhigh",
       category: "chat",
       listed: true,
-      protocols: ["openai", "gemini"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -686,7 +681,7 @@ let dataset = {
       id: "gemini-nano-banana-2.1",
       category: "image",
       listed: true,
-      protocols: ["gemini", "openai", "image-generation"],
+      protocols: ["gemini", "image-generation", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -711,12 +706,12 @@ let dataset = {
       category: "chat",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -726,12 +721,12 @@ let dataset = {
       category: "vision",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -972,7 +967,7 @@ let dataset = {
       id: "grok-imagine-video",
       category: "video",
       listed: true,
-      protocols: ["openai-video", "openai"],
+      protocols: ["openai", "openai-video"],
       resolutions: ["480p", "720p"],
       durations_sec: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     },
@@ -980,7 +975,7 @@ let dataset = {
       id: "grok-imagine-video-1.5",
       category: "video",
       listed: true,
-      protocols: ["openai-video", "openai"],
+      protocols: ["openai", "openai-video"],
       resolutions: ["480p", "720p", "1080p"],
       durations_sec: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     },
@@ -988,7 +983,7 @@ let dataset = {
       id: "grok-imagine-video-1.5-lite",
       category: "video",
       listed: true,
-      protocols: ["openai-video", "openai"],
+      protocols: ["openai", "openai-video"],
       resolutions: ["480p", "720p", "1080p"],
       durations_sec: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     },
@@ -1005,12 +1000,12 @@ let dataset = {
       category: "chat",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -1020,12 +1015,12 @@ let dataset = {
       category: "code",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -1035,12 +1030,12 @@ let dataset = {
       category: "code",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -1050,12 +1045,12 @@ let dataset = {
       category: "chat",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -1065,12 +1060,12 @@ let dataset = {
       category: "vision",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -1080,12 +1075,12 @@ let dataset = {
       category: "chat",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -1103,12 +1098,12 @@ let dataset = {
       category: "code",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -1118,12 +1113,12 @@ let dataset = {
       category: "code",
       listed: true,
       protocols: [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -1132,7 +1127,7 @@ let dataset = {
       id: "nano-banana-2",
       category: "image",
       listed: true,
-      protocols: ["gemini", "openai", "image-generation"],
+      protocols: ["gemini", "image-generation", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -1140,7 +1135,7 @@ let dataset = {
       id: "nano-banana-2.1",
       category: "image",
       listed: true,
-      protocols: ["gemini", "openai", "image-generation"],
+      protocols: ["gemini", "image-generation", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -1148,7 +1143,7 @@ let dataset = {
       id: "nano-banana-pro",
       category: "image",
       listed: true,
-      protocols: ["gemini", "openai", "image-generation"],
+      protocols: ["gemini", "image-generation", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -1231,7 +1226,7 @@ let dataset = {
       id: "seedance2.0",
       category: "video",
       listed: true,
-      protocols: ["openai", "volcengine", "openai-video"],
+      protocols: ["openai", "openai-video", "volcengine"],
       resolutions: ["480p", "720p", "1080p"],
       durations_sec: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     },
@@ -1239,7 +1234,7 @@ let dataset = {
       id: "seedance2.0fast",
       category: "video",
       listed: true,
-      protocols: ["openai", "volcengine", "openai-video"],
+      protocols: ["openai", "openai-video", "volcengine"],
       resolutions: ["480p", "720p"],
       durations_sec: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     },
@@ -1247,7 +1242,7 @@ let dataset = {
       id: "seedance2.0mini",
       category: "video",
       listed: true,
-      protocols: ["openai", "volcengine", "openai-video"],
+      protocols: ["openai", "openai-video", "volcengine"],
       resolutions: ["480p", "720p"],
       durations_sec: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     },
@@ -1255,7 +1250,7 @@ let dataset = {
       id: "seedance2.5",
       category: "video",
       listed: true,
-      protocols: ["openai", "volcengine", "openai-video"],
+      protocols: ["openai", "openai-video", "volcengine"],
       resolutions: ["480p", "720p", "1080p"],
       durations_sec: [
         4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
@@ -1305,8 +1300,8 @@ let dataset = {
     {
       id: "claude-opus-4-5",
       category: "chat",
-      listed: true,
-      protocols: ["anthropic", "openai"],
+      listed: false,
+      protocols: [],
       resolutions: [],
       durations_sec: [],
     },
@@ -1319,10 +1314,18 @@ let dataset = {
       durations_sec: [],
     },
     {
+      id: "claude-sonnet-5-6",
+      category: "code",
+      listed: true,
+      protocols: ["anthropic", "openai"],
+      resolutions: [],
+      durations_sec: [],
+    },
+    {
       id: "gemini-4-carbon-high",
       category: "chat",
       listed: true,
-      protocols: ["openai"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -1330,7 +1333,7 @@ let dataset = {
       id: "gemini-4-carbon-low",
       category: "chat",
       listed: true,
-      protocols: ["openai"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -1338,7 +1341,7 @@ let dataset = {
       id: "gemini-4-carbon-medium",
       category: "chat",
       listed: true,
-      protocols: ["openai"],
+      protocols: ["gemini", "openai"],
       resolutions: [],
       durations_sec: [],
     },
@@ -1354,7 +1357,7 @@ let dataset = {
       id: "gpt-5.6-terra",
       category: "chat",
       listed: true,
-      protocols: ["openai"],
+      protocols: ["openai", "openai-response"],
       resolutions: [],
       durations_sec: [],
     },
@@ -1362,7 +1365,7 @@ let dataset = {
       id: "gpt-6.1-terra",
       category: "code",
       listed: true,
-      protocols: ["openai"],
+      protocols: ["openai", "openai-response"],
       resolutions: [],
       durations_sec: [],
     },
@@ -1371,13 +1374,14 @@ let dataset = {
       category: "image",
       listed: true,
       protocols: [
-        "image-generation",
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "image-edit",
+        "image-generation",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -1387,13 +1391,14 @@ let dataset = {
       category: "image",
       listed: true,
       protocols: [
-        "image-generation",
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
+        "image-edit",
+        "image-generation",
+        "openai",
         "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact",
       ],
       resolutions: [],
       durations_sec: [],
@@ -1408,82 +1413,55 @@ let dataset = {
     },
   ],
 };
-const priceView = false;
-const guide = "https://guide.modbapi.com/";
-async function getFile(file) {
-  const res = await fetch(guide + file, {
-    credentials: "omit",
-    cache: "no-cache",
-    signal: AbortSignal.timeout(12000),
-  });
-  if (!res.ok) throw Error();
-  return res.text();
-}
 $("refresh").onclick = async () => {
   $("refresh").disabled = true;
-  $("status").textContent = "正在读取指南…";
   try {
-    let next = JSON.parse(
-      await getFile(priceView ? "pricing.json" : "capabilities.json"),
-    );
+    const res = await fetch("https://guide.modbapi.com/capabilities.json", {
+      signal: AbortSignal.timeout(6000),
+      credentials: "omit",
+    });
+    if (!res.ok) throw Error();
+    const next = await res.json();
     if (
-      !next.items?.length ||
-      !next.snapshot ||
-      next.snapshot < dataset.snapshot
-    )
-      throw Error();
-    let ids = next.items.map((r) => r.id);
-    if (priceView) {
-      const days = new Map();
-      const csv = await getFile("prices.csv");
-      const changes = JSON.parse(await getFile("changes.json"));
-      if (changes.snapshot !== next.snapshot) throw Error();
-      for (const change of changes.items) days.set(change.date, []);
-      for (const row of csv.trim().split(/\r?\n/).slice(1)) {
-        const [date, id, x, y] = row.split(",");
-        if (!/^\d{4}-\d\d-\d\d$/.test(date) || !id || !(+x > 0 && +y > 0))
-          throw Error();
-        if (!days.has(date)) days.set(date, []);
-        days
-          .get(date)
-          .push({ id, input_usd_per_million: +x, output_usd_per_million: +y });
-        ids.push(id);
-      }
-      days.set(next.snapshot, next.items);
-      next.items = Array.from(days.keys())
-        .sort()
-        .filter((date) => date <= next.snapshot)
-        .map((date) => ({ date, rows: days.get(date) }));
-    } else if (
-      !next.items.every((m) =>
-        [m.protocols, m.durations_sec, m.resolutions].every(Array.isArray),
+      !/^\d{4}-\d\d-\d\d$/.test(next.snapshot) ||
+      !new Date(next.snapshot).toISOString().startsWith(next.snapshot) ||
+      next.snapshot < dataset.snapshot ||
+      !next.items.length ||
+      !next.items.every(
+        (m) =>
+          typeof m.id === "string" &&
+          /^[a-z0-9][a-z0-9._-]{0,95}$/i.test(m.id) &&
+          typeof m.listed === "boolean" &&
+          typeof m.category === "string" &&
+          [m.protocols, m.resolutions, m.durations_sec].every(Array.isArray) &&
+          m.protocols.every((p) => typeof p === "string"),
       )
     )
       throw Error();
-    if (!ids.every((id) => typeof id === "string" && id)) throw Error();
-    for (const field of inputs.filter((el) => el.tagName === "SELECT")) {
-      const old = field.value,
-        original =
-          Array.from(field.options).find((o) => o.defaultSelected)?.value ||
-          field.options[0].value;
+    const ids = next.items.map((m) => m.id);
+    if (new Set(ids).size !== ids.length) throw Error();
+    for (const field of inputs) {
+      const old = field.value;
+      const orig =
+        [...field.options].find((o) => o.defaultSelected)?.value ||
+        field.options[0].value;
       field.replaceChildren(
-        ...[...new Set(ids)].map(
-          (id) => new Option(id, id, id === original, id === old),
+        ...[...new Set([orig, old, ...ids])].map(
+          (id) => new Option(id, id, id === orig, id === old),
         ),
       );
     }
     dataset = next;
     await render();
-    $("status").textContent = "已载入指南快照 " + dataset.snapshot;
+    $("status").textContent = "已更新至 " + dataset.snapshot;
   } catch {
     $("status").textContent =
-      "未能更新，继续使用 " + dataset.snapshot + " 快照。";
+      "更新失败，仍使用 " + dataset.snapshot + " 快照。";
   } finally {
     $("refresh").disabled = false;
   }
 };
-
-async function compute([a, b, c, d, e, f, g, h, i]) {
+async function compute([a, b]) {
   const pair = [a, b].map((key) => dataset.items.find((m) => m.id === key));
   if (pair.some((m) => !m)) throw Error("该 ID 不在当前数据中。");
   const show = (x) => (x.length ? x.join(", ") : "未提供");
@@ -1527,7 +1505,7 @@ async function render() {
   }
 }
 form.addEventListener("input", render);
-form.addEventListener("reset", () => queueMicrotask(render));
+form.addEventListener("reset", () => setTimeout(render, 0));
 form.addEventListener("submit", (event) => event.preventDefault());
 $("copy").onclick = async () => {
   try {
